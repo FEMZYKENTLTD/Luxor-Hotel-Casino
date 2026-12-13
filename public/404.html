@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Redirecting… — Luxor Hotel &amp; Casino</title>
+    <meta name="robots" content="noindex" />
+    <script>
+      /* spa-github-pages: redirect unknown paths to the SPA with the path preserved. */
+      var pathSegmentsToKeep = 1; // project pages keep "/<repo>/" — set to 0 for user/organisation pages
+      var l = window.location;
+      l.replace(
+        l.protocol +
+          '//' +
+          l.hostname +
+          (l.port ? ':' + l.port : '') +
+          l.pathname.split('/').slice(0, 1 + pathSegmentsToKeep).join('/') +
+          '/?/' +
+          l.pathname.slice(1).split('/').slice(pathSegmentsToKeep).join('/').replace(/&/g, '~and~') +
+          (l.search ? '&' + l.search.slice(1).replace(/&/g, '~and~') : '') +
+          l.hash,
+      );
+    </script>
+  </head>
+  <body>
+    <noscript>Redirecting to <a href="/Luxor-Hotel-Casino/">Luxor Hotel &amp; Casino</a>…</noscript>
+  </body>
+</html>
