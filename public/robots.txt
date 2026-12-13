@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://femzykentltd.github.io/Luxor-Hotel-Casino/sitemap.xml

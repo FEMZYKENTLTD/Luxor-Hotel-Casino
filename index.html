@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0B0B10" />
+
+    <!--
+      SPA path restoration for static hosts without server rewrites
+      (spa-github-pages technique): 404.html stores the path, this rewrites it back.
+    -->
+    <script>
+      (function (l) {
+        if (l.search[1] === '/') {
+          var decoded = l.search
+            .slice(1)
+            .split('&')
+            .map(function (s) {
+              return s.replace(/~and~/g, '&')
+            })
+            .join('?')
+          window.history.replaceState(
+            null,
+            null,
+            l.pathname.slice(0, -1) + decoded + l.hash,
+          )
+        }
+      })(window.location)
+    </script>
+
+    <title>Luxor Hotel &amp; Casino — Egypt-Themed Resort on the Las Vegas Strip</title>
+    <meta
+      name="description"
+      content="Luxor Hotel & Casino: a 4-star, Egypt-themed casino resort in a 30-story pyramid topped by a 315,000-watt light beam on the south end of the Las Vegas Strip — 2 miles from Harry Reid International Airport."
+    />
+    <link rel="canonical" href="https://femzykentltd.github.io/Luxor-Hotel-Casino/" />
+    <meta name="robots" content="index, follow" />
+
+    <!-- Open Graph / Twitter -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Luxor Hotel & Casino" />
+    <meta property="og:title" content="Luxor Hotel & Casino — Egypt-Themed Resort on the Las Vegas Strip" />
+    <meta
+      property="og:description"
+      content="A 30-story pyramid on the south end of the Strip, crowned by a 315,000-watt light beam. Pool, spa, dining, exhibitions and more — 2 miles from Harry Reid International Airport."
+    />
+    <meta property="og:url" content="https://femzykentltd.github.io/Luxor-Hotel-Casino/" />
+    <meta property="og:image" content="https://femzykentltd.github.io/Luxor-Hotel-Casino/og-image.jpg" />
+    <meta property="og:image:alt" content="Night view of the Luxor pyramid with its light beam over the Las Vegas Strip (original artwork)." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Luxor Hotel & Casino — Egypt-Themed Resort on the Las Vegas Strip" />
+    <meta
+      name="twitter:description"
+      content="A 30-story pyramid on the south end of the Strip, crowned by a 315,000-watt light beam. 4.1★ from 106,314 Google reviews."
+    />
+    <meta name="twitter:image" content="https://femzykentltd.github.io/Luxor-Hotel-Casino/og-image.jpg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Hotel",
+        "name": "Luxor Hotel & Casino",
+        "description": "Housed in a 30-story pyramid topped with a 315,000-watt light beam, this vibrant Egypt-themed casino resort on the south end of the Strip is 2 miles from Harry Reid International Airport.",
+        "url": "https://luxor.mgmresorts.com/en.html?ecid=GMB_LX_HO",
+        "telephone": "+1-877-386-4658",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "3900 S Las Vegas Blvd",
+          "addressLocality": "Las Vegas",
+          "addressRegion": "NV",
+          "postalCode": "89119",
+          "addressCountry": "US"
+        },
+        "geo": { "@type": "GeoCoordinates", "latitude": 36.09551, "longitude": -115.1760672 },
+        "starRating": { "@type": "Rating", "ratingValue": "4" },
+        "checkinTime": "15:00",
+        "checkoutTime": "11:00",
+        "petsAllowed": true,
+        "smokingAllowed": false,
+        "amenityFeature": [
+          { "@type": "LocationFeatureSpecification", "name": "Free Wi-Fi", "value": true },
+          { "@type": "LocationFeatureSpecification", "name": "Outdoor pool", "value": true },
+          { "@type": "LocationFeatureSpecification", "name": "Spa", "value": true },
+          { "@type": "LocationFeatureSpecification", "name": "Fitness center", "value": true },
+          { "@type": "LocationFeatureSpecification", "name": "Restaurant", "value": true },
+          { "@type": "LocationFeatureSpecification", "name": "Bar", "value": true },
+          { "@type": "LocationFeatureSpecification", "name": "Parking", "value": true },
+          { "@type": "LocationFeatureSpecification", "name": "Airport shuttle", "value": true },
+          { "@type": "LocationFeatureSpecification", "name": "Room service", "value": true },
+          { "@type": "LocationFeatureSpecification", "name": "Business center", "value": true }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
