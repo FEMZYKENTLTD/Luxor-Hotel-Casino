@@ -8,8 +8,10 @@ A complete, production-ready static website for **Luxor Hotel & Casino**
 > Every business fact presented comes exclusively from the supplied
 > Google Maps listing (see [`docs/VERIFIED-INFORMATION.md`](docs/VERIFIED-INFORMATION.md)).
 
-**Live site:** https://femzykentltd.github.io/Luxor-Hotel-Casino/
+**Live site (Vercel):** https://luxor-hotel-casino.vercel.app
 **Repository:** https://github.com/FEMZYKENTLTD/Luxor-Hotel-Casino
+**GitHub Pages (prepared):** https://femzykentltd.github.io/Luxor-Hotel-Casino/ — one
+Settings flip away, see [§6 Deployment](#6-deployment)
 
 ---
 
@@ -129,31 +131,44 @@ VITE_BASE=/ npm run build    # e.g. Netlify / Vercel / custom domain
 
 ## 6. Deployment
 
-### GitHub Pages (preferred — configured)
+### GitHub Pages (preferred — prepared, one manual step pending)
 
 The workflow [`.github/workflows/pages.yml`](.github/workflows/pages.yml)
 type-checks, lints, builds, link-checks and deploys `dist/` on every push to
-`main` or `arena/*`:
+`main` or `arena/*`. Its **build job passes in CI**; the deploy job cannot
+activate on its own because this repository's Pages site is currently in
+**legacy “Deploy from a branch” mode** and the available GitHub token has no
+Pages-write permission (API returns 403 for create/update/delete).
 
-1. Repository **Settings → Pages → Build and deployment → Source:
-   GitHub Actions** (enabled via API during handover).
-2. Push to the branch → Actions tab → “Deploy to GitHub Pages”.
+To activate (one click, repository admin):
+
+1. GitHub → **Settings → Pages → Build and deployment → Source** → choose
+   **GitHub Actions** → Save.
+2. Re-run the failed “Deploy to GitHub Pages” run (or push any commit).
 3. Site: `https://femzykentltd.github.io/Luxor-Hotel-Casino/`
 
 Deep links work on static hosting through `public/404.html` (spa-github-pages
 technique): unknown paths redirect into the SPA with the path preserved.
 
-### Netlify (alternative)
+### Vercel (live)
+
+Deployed and verified during handover:
+
+- Project: `luxor-hotel-casino` (team `kerifem`), production branch `main`
+- **Live URL: https://luxor-hotel-casino.vercel.app**
+- Build: `npm ci && npm run build`, output `dist/`, `VITE_BASE=/`
+- SPA rewrites + asset caching from `vercel.json`
+- Auto-deploy on push is disabled on the Vercel project; redeploy from the
+  Vercel dashboard or `vercel --prod` after connecting the CLI
+
+### Netlify (alternative, config included — not deployed)
 
 `netlify.toml` is included (build `npm run build`, publish `dist`, SPA
 redirect). Set `VITE_BASE=/` in the Netlify build environment.
 
-### Vercel (optional)
-
-`vercel.json` included (Vite framework, SPA rewrite, asset caching). Set
-`VITE_BASE=/` in the project’s Environment Variables before deploying.
-
-No domains were purchased, no accounts created and no credentials exposed.
+No domains were purchased, no new accounts were created (only the already
+connected GitHub and Vercel integrations were used) and no credentials were
+exposed.
 
 ---
 
