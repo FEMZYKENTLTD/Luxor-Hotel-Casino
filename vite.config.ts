@@ -7,6 +7,11 @@ import tailwindcss from '@tailwindcss/vite'
 export default defineConfig({
   base: process.env.VITE_BASE ?? '/Luxor-Hotel-Casino/',
   plugins: [react(), tailwindcss()],
+  server: {
+    host: true,
+    // Allow the Arena preview proxy host in local dev (dev-only setting).
+    allowedHosts: true,
+  },
   build: {
     outDir: 'dist',
     sourcemap: false,
