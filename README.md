@@ -8,10 +8,9 @@ A complete, production-ready static website for **Luxor Hotel & Casino**
 > Every business fact presented comes exclusively from the supplied
 > Google Maps listing (see [`docs/VERIFIED-INFORMATION.md`](docs/VERIFIED-INFORMATION.md)).
 
-**Live site (Vercel):** https://luxor-hotel-casino.vercel.app
+**Live site (GitHub Pages — preferred):** https://femzykentltd.github.io/Luxor-Hotel-Casino/
+**Mirror (Vercel):** https://luxor-hotel-casino.vercel.app
 **Repository:** https://github.com/FEMZYKENTLTD/Luxor-Hotel-Casino
-**GitHub Pages (prepared):** https://femzykentltd.github.io/Luxor-Hotel-Casino/ — one
-Settings flip away, see [§6 Deployment](#6-deployment)
 
 ---
 
@@ -131,21 +130,24 @@ VITE_BASE=/ npm run build    # e.g. Netlify / Vercel / custom domain
 
 ## 6. Deployment
 
-### GitHub Pages (preferred — prepared, one manual step pending)
+### GitHub Pages (preferred — live)
+
+**Site: https://femzykentltd.github.io/Luxor-Hotel-Casino/**
 
 The workflow [`.github/workflows/pages.yml`](.github/workflows/pages.yml)
 type-checks, lints, builds, link-checks and deploys `dist/` on every push to
-`main` or `arena/*`. Its **build job passes in CI**; the deploy job cannot
-activate on its own because this repository's Pages site is currently in
-**legacy “Deploy from a branch” mode** and the available GitHub token has no
-Pages-write permission (API returns 403 for create/update/delete).
+`main`. Verified live during handover: homepage and deep links
+(`/visit`, `/resort`, …) both serve the site correctly.
 
-To activate (one click, repository admin):
+Notes:
 
-1. GitHub → **Settings → Pages → Build and deployment → Source** → choose
-   **GitHub Actions** → Save.
-2. Re-run the failed “Deploy to GitHub Pages” run (or push any commit).
-3. Site: `https://femzykentltd.github.io/Luxor-Hotel-Casino/`
+- Pushes made directly to a feature/session branch build successfully but the
+  deploy step is rejected by the repository's `github-pages` environment
+  branch policy (it only accepts `main`) — merging the PR to `main` deploys
+  successfully. This is expected and harmless.
+- The repository's Pages API settings are managed outside this token's
+  permissions (all Pages config endpoints return 403), so no Pages settings
+  were changed programmatically.
 
 Deep links work on static hosting through `public/404.html` (spa-github-pages
 technique): unknown paths redirect into the SPA with the path preserved.
